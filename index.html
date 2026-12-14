@@ -73,6 +73,7 @@
   /* Méthode */
   .trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 48px; margin-top: 70px; }
   .trois .n { font: 400 3rem Didot, "Bodoni MT", Georgia, serif; color: var(--or); }
+  section:not(.vert) .sur, .trois .n { color: #86662a; }   /* or plus foncé sur fond clair : contraste lisible */
   .trois h3 { font-size: 1.5rem; margin: 10px 0; }
   .trois p { color: var(--gris); margin: 0; }
 
@@ -108,6 +109,8 @@
   .jeu b { display: block; font-size: 1.05rem; line-height: 1.25; }
   .jeu span { display: block; margin-top: 6px; color: var(--gris); font-size: .88rem; }
   .jeu strong { color: var(--vert); }
+  .jeu.top { grid-column: 1 / -1; }
+  .jeu i { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 99px; background: var(--vert); color: #fff; font-size: .72rem; font-weight: 600; font-style: normal; line-height: 1.4; letter-spacing: .02em; }
   .jeu:hover, .photo:hover { box-shadow: 0 18px 40px rgba(6,38,25,.12); }
   .js .jeu:hover, .js .carte:hover, .js .photo:hover { transition: transform .15s, box-shadow .4s; transition-delay: 0s; }   /* penchent vers la souris */
   .note { text-align: center; color: var(--gris); font-size: .8rem; margin: 28px auto 0; max-width: 620px; }
@@ -324,15 +327,16 @@
     <div class="centre r">
       <div class="sur">Les modèles</div>
       <h2>Inspiré des jeux<br>qui percent.</h2>
-      <p class="intro">Les prompts reprennent les idées de jeux Roblox qui cartonnent en ce moment. En voici quatre.</p>
+      <p class="intro">Les prompts reprennent les idées de jeux Roblox qui cartonnent en ce moment. En voici cinq.</p>
     </div>
     <div class="jeux">
+      <div class="jeu top r"><img src="jeu5.jpg" alt="Miniature du jeu Tir à distance pour les animaux"><div><i>Perce en ce moment</i><b>Tir à distance pour les animaux</b><span><strong>184 k</strong> joueurs en ligne · <strong>95 %</strong> d'avis positifs</span></div></div>
       <div class="jeu r"><img src="jeu1.png" alt="Miniature du jeu Voler un œuf"><div><b>Voler un œuf</b><span><strong>1 M</strong> de joueurs en ligne · <strong>91 %</strong> d'avis positifs</span></div></div>
       <div class="jeu r" style="--d:.1s"><img src="jeu2.png" alt="Miniature du jeu Lancer de la nourriture"><div><b>Lancer de la nourriture pour…</b><span><strong>398 k</strong> joueurs en ligne · <strong>94 %</strong> d'avis positifs</span></div></div>
       <div class="jeu r"><img src="jeu3.png" alt="Miniature du jeu Casser et voler un œuf"><div><b>Casser et voler un œuf</b><span><strong>60,1 k</strong> joueurs en ligne · <strong>97 %</strong> d'avis positifs</span></div></div>
       <div class="jeu r" style="--d:.1s"><img src="jeu4.png" alt="Miniature du jeu Attrapez un poisson"><div><b>Attrapez un poisson !</b><span><strong>33,9 k</strong> joueurs en ligne · <strong>92 %</strong> d'avis positifs</span></div></div>
     </div>
-    <p class="note">Chiffres relevés sur Roblox le 14 novembre 2026. Ces jeux appartiennent à leurs créateurs. StudioPrompt n'est lié à aucun d'eux.</p>
+    <p class="note">Chiffres relevés sur Roblox entre le 14 novembre et le 14 décembre 2026. Ces jeux appartiennent à leurs créateurs. StudioPrompt n'est lié à aucun d'eux.</p>
   </div>
 </section>
 
