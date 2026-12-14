@@ -98,6 +98,13 @@
   @media (max-height: 640px) and (min-width: 641px) { .defile .intro { display: none; } }
 
   /* Photos */
+  .avis { display: grid; gap: 20px; max-width: 860px; margin: 60px auto 0; }
+  .video { position: relative; border-radius: 18px; overflow: hidden; background: var(--nuit); border: 1px solid #e6e0d0; box-shadow: 0 18px 40px rgba(6,38,25,.12); }
+  .video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .lecture { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; padding-left: 4px;
+             background: linear-gradient(135deg, var(--or), var(--or-clair) 50%, var(--or)); color: var(--nuit); box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .3s; }
+  .lecture:hover { transform: scale(1.08); }
+  .video.lance .lecture { display: none; }
   .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 60px; }
   .photo { aspect-ratio: 16/9; border-radius: 16px; background: #efe9da; border: 1px solid #e3dac4; display: grid; place-items: center; color: #a79c80; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; overflow: hidden; }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -238,6 +245,8 @@
     .bandeau .w { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 12px; }
     .trois { gap: 34px; margin-top: 48px; }
     .jeux { grid-template-columns: 1fr; margin-top: 44px; }
+    .lecture { width: 64px; height: 64px; }
+    .avis { margin-top: 44px; }
     .photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -24px; padding-inline: 24px; scrollbar-width: none; }
     .photo { flex: 0 0 84%; scroll-snap-align: center; }
     .js .photos .r { opacity: 1; transform: none; }
@@ -398,6 +407,24 @@
       <div class="photo r" style="--d:.3s"><img src="photo3.jpg" alt="Miniature d'exemple : un bloc mystère volé" loading="lazy"></div>
       <div class="photo r" style="--d:.45s"><img src="photo4.jpg" alt="" loading="lazy"></div>
     </div>
+  </div>
+</section>
+
+<!-- 5 bis. AVIS VIDÉO (ajouter les prochains avis dans .avis) -->
+<section class="blanc">
+  <div class="w">
+    <div class="centre r">
+      <div class="sur">Les avis</div>
+      <h2>Un client l'a testé.</h2>
+      <p class="intro">Son avis honnête, en vidéo. Rien de coupé, juste des sous-titres et une musique.</p>
+    </div>
+    <div class="avis">
+      <div class="video r">
+        <video src="avis1.mp4" poster="avis1.jpg" preload="none" playsinline></video>
+        <button class="lecture" aria-label="Lire l'avis vidéo"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <p class="note">Ce testeur a reçu le guide gratuitement en échange d'un avis honnête.</p>
   </div>
 </section>
 
@@ -585,6 +612,15 @@
   let reprise = false;   // coupée quand on quitte la page, relancée au retour
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { reprise = !son.paused; son.pause(); } else if (reprise) musique(true);
+  });
+
+  // Avis vidéo : un clic lance la vidéo, la musique du site se coupe, puis revient à la fin
+  let avant = false;
+  document.querySelectorAll('.video').forEach(v => {
+    const vi = v.querySelector('video');
+    v.querySelector('.lecture').onclick = () => { v.classList.add('lance'); vi.controls = true; vi.play(); };
+    vi.onplay = () => { document.querySelectorAll('.video video').forEach(o => o !== vi && o.pause()); if (!son.paused) { avant = true; son.pause(); } };
+    vi.onpause = vi.onended = () => { if (avant && ![...document.querySelectorAll('.video video')].some(o => !o.paused)) { avant = false; musique(true); } };
   });
 
   // Bandeau cookies : purement visuel, rien n'est enregistré
