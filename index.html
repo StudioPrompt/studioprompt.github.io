@@ -403,6 +403,8 @@
 
   /* Avis */
   .avis { display: grid; gap: 20px; max-width: 880px; margin: 60px auto 0; }
+  .avis.deux { max-width: 1160px; }
+  @media (min-width: 820px) { .avis.deux { grid-template-columns: 1fr 1fr; } }
 
   /* Le créateur */
   .createur { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 70px; align-items: center; }
@@ -919,18 +921,23 @@
 <section class="blanc">
   <div class="w">
     <div class="centre r">
-      <div class="sur">L'avis</div>
-      <h2>Il a testé la méthode.<br>Voici son avis.</h2>
-      <p class="intro">Son avis honnête, en vidéo. Rien de coupé, juste des sous-titres et une musique.</p>
+      <div class="sur">Les avis</div>
+      <h2>Ils ont testé la méthode.<br>Voici leurs avis.</h2>
+      <p class="intro">Leurs avis honnêtes, en vidéo, avec des sous-titres.</p>
     </div>
-    <div class="avis">
+    <div class="avis deux">
       <div class="video r">
         <video src="avis1.mp4" poster="avis1.jpg" preload="none" playsinline></video>
         <button class="lecture" aria-label="Lire l'avis vidéo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
         <span class="etiq">Avis vidéo</span>
       </div>
+      <div class="video r" style="--d:.15s">
+        <video src="avis2.mp4" poster="avis2.jpg" preload="none" playsinline></video>
+        <button class="lecture" aria-label="Lire le deuxième avis vidéo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+        <span class="etiq">Avis vidéo</span>
+      </div>
     </div>
-    <p class="note">Ce testeur a reçu le guide gratuitement en échange d'un avis honnête.</p>
+    <p class="note">Ces testeurs ont reçu le guide gratuitement en échange d'un avis honnête.</p>
   </div>
 </section>
 
