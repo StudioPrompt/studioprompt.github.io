@@ -755,15 +755,15 @@
   <div class="w">
     <div class="centre r">
       <div class="sur">Le résultat</div>
-      <h2>De cette map vide…<br>à ton propre jeu Roblox.</h2>
-      <p class="intro">Découvre comment les différentes étapes prennent vie dans Roblox Studio, de la première construction jusqu'au gameplay.</p>
+      <h2>Voilà ce que tu peux<br>créer avec Claude.</h2>
+      <p class="intro">Un vrai jeu Roblox, créé avec Claude sans savoir coder. Le guide te donne la méthode, étape par étape, pour viser ce rendu.</p>
     </div>
     <div class="video r" style="--d:.15s">
-      <video id="v-res" preload="none" playsinline></video>
-      <button class="lecture" aria-label="Lire la vidéo du résultat"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+      <video id="v-res" preload="none" playsinline muted loop></video>
+      <button class="lecture" aria-label="Lire la vidéo du résultat avec le son"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
       <span class="etiq">Roblox Studio · avec Claude</span>
     </div>
-    <p class="mention r">Reconstruction accélérée d'un projet réalisé avec Claude.</p>
+    <p class="mention r">Images filmées dans Roblox Studio, sur un jeu créé avec Claude. Le rendu final dépend de ton travail.</p>
   </div>
 </section>
 
@@ -1682,13 +1682,18 @@ I|36,7,24|0,0,0
   const enCours = () => $$('.video video').some(o => !o.paused);
   $$('.video').forEach(v => {
     const vi = v.querySelector('video');
-    v.querySelector('.lecture').onclick = () => { if (!vi.getAttribute('src')) return; v.classList.add('lance'); vi.controls = true; vi.play().catch(() => {}); };
+    v.querySelector('.lecture').onclick = () => {
+      if (!vi.getAttribute('src')) return; v.classList.add('lance'); vi.controls = true;
+      if (vi.muted) { vi.pause(); vi.currentTime = 0; vi.muted = false; vi.loop = false; }
+      vi.play().catch(() => {});
+    };
     vi.onplay = () => {
+      if (vi.muted) return; // aperçu muet en boucle : ne touche pas à la musique du site
       $$('.video video').forEach(o => o !== vi && o.pause());
       vi._sortie = false; vi.volume = 0; fondu(vi, 1, 1500);
       if (!son.paused) { avant = true; const cible = son.volume; fondu(son, 0, 800, () => { son.pause(); son.volume = cible; }); }
     };
-    vi.ontimeupdate = () => { const reste = vi.duration - vi.currentTime; if (reste < 1.5 && !vi._sortie) { vi._sortie = true; fondu(vi, 0, reste * 1000); } };
+    vi.ontimeupdate = () => { if (vi.muted) return; const reste = vi.duration - vi.currentTime; if (reste < 1.5 && !vi._sortie) { vi._sortie = true; fondu(vi, 0, reste * 1000); } };
     vi.onseeked = () => { vi._sortie = false; if (!vi.paused && vi.duration - vi.currentTime > 1.5) fondu(vi, 1, 300); };
     vi.onpause = vi.onended = () => { if (avant && !enCours()) { avant = false; const cible = +vol.value || .3; son.volume = 0; son.play().catch(() => {}); fondu(son, cible, 1500); } };
   });
@@ -1704,6 +1709,10 @@ I|36,7,24|0,0,0
     vRes.src = 'resultat.mp4';
     fetch('resultat.jpg', { method: 'HEAD', cache: 'no-store' }).then(p => { if (p.ok) vRes.poster = 'resultat.jpg'; else vRes.preload = 'metadata'; }).catch(() => vRes.preload = 'metadata');
     vRes.onerror = sansVideo;
+    // Aperçu muet en boucle quand la vidéo est à l'écran ; clic = lecture avec le son, puis retour à l'aperçu
+    const apercu = () => { const v = vRes.parentElement; v.classList.remove('lance'); vRes.controls = false; vRes.muted = true; vRes.loop = true; };
+    vRes.addEventListener('ended', () => { apercu(); vRes.play().catch(() => {}); });
+    new IntersectionObserver(([e]) => { if (!vRes.muted) return; e.isIntersecting ? vRes.play().catch(() => {}) : vRes.pause(); }, { threshold: .35 }).observe(vRes);
     res.hidden = false; document.documentElement.classList.add('a-video');
     delete b2.dataset.feuilleter; b2.href = '#resultat'; b2.querySelector('.b2-t').textContent = 'Voir le résultat en vidéo';
     b2.querySelector('.rond').innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
