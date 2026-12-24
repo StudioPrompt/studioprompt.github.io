@@ -495,6 +495,22 @@
     .cmp-att { font-size: .74rem; }
   }
 
+  /* 3 offres */
+  .duo {grid-template-columns:minmax(0,.84fr) minmax(0,1fr) minmax(0,1.08fr);max-width:1180px;align-items:start;gap:22px}
+  .duo .plan {padding:clamp(20px,2.2vw,32px)}
+  .plan-libre {background:transparent;border:1px dashed #cfc5ab;margin-top:34px}
+  .duo .plan-libre .prix {font-size:2.3rem}.plan-libre .plan-ico {width:46px;height:46px}
+  .duo .plan-libre .btn-libre {background:transparent;color:var(--vert);border:1.5px solid var(--vert);text-decoration:none}.duo .plan-libre .btn-libre:hover {background:var(--vert);color:var(--creme)}
+  .plan-pro {background:#fffdf8;border:2px solid var(--or);box-shadow:0 34px 70px -38px rgba(134,102,42,.6);margin-top:14px;z-index:1}
+  .avantages .sans {color:#8d8a7c}.avantages .sans s {text-decoration:none}.duo .plan-libre .sans svg {color:#b9b2a0}
+  .niveau {display:flex;gap:5px;margin-top:24px}.niveau i {flex:1;height:5px;border-radius:9px;background:#0b3d2e1c}.niveau .on {background:linear-gradient(90deg,var(--or),#dcbf7c)}.plan-ultra .niveau i:not(.on) {background:#ffffff22}
+  .mesure {display:flex;gap:26px;margin:12px 0 0;font-size:.86rem;color:var(--gris)}.mesure b {display:block;font:400 1.75rem/1.1 var(--serif);color:var(--vert)}.plan-ultra .mesure {color:#dae9e1}.plan-ultra .mesure b {color:var(--or-clair)}
+  .duo .plan h4 {margin-top:20px;padding-top:18px;font-size:1.3rem}
+  .cmp th:not(:first-child),.cmp td {width:20%}.cmp td b {font-weight:600;color:var(--vert)}.cmp thead .p {box-shadow:inset 0 3px var(--or)}.cmp td:nth-child(3) {background:rgba(200,164,92,.09)}
+  .cmp-lien {color:var(--vert);font-weight:600;font-size:.86rem;text-underline-offset:3px}
+  @media(max-width:980px){.duo {grid-template-columns:1fr;max-width:490px;gap:38px}.plan-libre,.plan-pro {margin-top:0}.duo .obj {min-height:0}}
+  @media(max-width:600px){.cmp thead th:first-child {width:34%}.cmp th:not(:first-child),.cmp td {width:22%}.cmp th,.cmp td {padding:11px 4px}.cmp tbody th,.cmp tfoot th {padding-left:12px}.cmp thead th {font-size:1.02rem}.cmp-btn {padding:8px 9px;font-size:.7rem;text-align:center}.cmp-lien {font-size:.74rem}.cmp-att {font-size:.68rem}}
+
   .pastille { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1px solid #e3dccb; background: #fffdf8; font: 500 .76rem var(--sans); color: var(--gris); white-space: nowrap; }
   .pastille b { color: var(--emer); font-weight: 600; }
   .plan-ultra .pastille { background: rgba(250,247,240,.08); border-color: rgba(233,213,161,.35); color: rgba(250,247,240,.8); }
@@ -969,11 +985,23 @@
     <div class="centre r">
       <div class="sur">Les offres</div>
       <h2>Crée ton premier jeu Roblox<br>avec Claude.</h2>
-      <p class="intro">Commence dès maintenant avec Pro. Le pack Ultra est en préparation.</p>
+      <p class="intro">Teste gratuitement. Crée tout ton jeu avec Pro. Ultra arrive bientôt.</p>
     </div>
 
       <div class="duo">
+      <article class="plan plan-libre r" id="gratuit">
+        <div class="plan-tete"><svg class="plan-ico" viewBox="0 0 80 76" aria-hidden="true" fill="none" stroke="#0f5a43" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14h56a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H36L22 67V55H12a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5Z" fill="#0f5a43" fill-opacity=".07"/><path d="M40 22q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12Z" fill="#c8a45c" stroke="#c8a45c"/></svg><span class="pastille"><b>Disponible</b></span></div>
+        <h3>Gratuit</h3>
+        <p class="obj">Trouve ton idée de jeu en 5 minutes. C’est tout, et c’est un bon début.</p>
+        <p class="prix">0 €</p>
+        <p class="prix-sous">Sur notre Discord</p>
+        <a class="btn-plan btn-libre" href="https://discord.gg/EQBysVzcJS" target="_blank" rel="noopener">Aller sur Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="niveau" aria-hidden="true"><i class=on></i><i></i><i></i></div><p class="mesure"><span><b>1</b>prompt</span><span><b>6</b>pages</span></p>
+        <h4>Ce que tu reçois</h4>
+        <ul class="avantages"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Le prompt « Trouve ton idée »</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>L’entraide sur le Discord</li><li class="sans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><s>Construire le jeu</s></li><li class="sans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><s>Guide étape par étape</s></li><li class="sans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><s>Interfaces prêtes</s></li></ul>
+      </article>
       <article class="plan plan-pro r" id="pro">
+        <span class="badge">Conseillé pour commencer</span>
         <div class="plan-tete"><svg class="plan-ico" viewBox="0 0 80 76" aria-hidden="true" fill="none" stroke="url(#pages)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="pages" x2="95%" y2="35%"><stop offset="0%" stop-color="#d9aa51"/><stop offset="50%" stop-color="#fff1bf"/><stop offset="100%" stop-color="#dca849"/></linearGradient></defs><path d="M7 31v28q16-2 33 8 17-10 33-8V31M40 36Q30 25 13 24v29q16 0 27 10 11-10 27-10V24Q50 25 40 36v27" fill="url(#pages)" fill-opacity=".12"/>
  <path d="M19 33q9 1 15 6m-15 2q9 1 15 6m27-14q-9 1-15 6m15 2q-9 1-15 6M26 14l4 6m24-6-4 6M40 2q1 12 10 13-9 1-10 13-1-12-10-13Q39 14 40 2Z" fill="url(#pages)"/></svg><span class="pastille"><b>Disponible</b></span></div>
         <h3>Pro</h3>
@@ -982,7 +1010,8 @@
         <p class="prix-sous">Paiement unique · Téléchargement immédiat</p>
         <a class="btn-plan btn-pro" href="https://payhip.com/buy?link=Ma054">Obtenir le guide Pro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <button type="button" class="extrait-pro" data-feuilleter="0">Feuilleter 3 pages gratuitement</button>
-        <h4>Le guide et les outils inclus</h4>
+        <div class="niveau" aria-hidden="true"><i class=on></i><i class=on></i><i></i></div><p class="mesure"><span><b>14</b>prompts</span><span><b>96</b>pages</span></p>
+        <h4>Tout le gratuit, plus…</h4>
         <ul class="avantages"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Guide illustré de 96 pages</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>14 prompts prêts à utiliser</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Connexion de Claude à Roblox Studio</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kit d’interfaces à importer</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gestion des tokens et correction des bugs</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Publication de ton jeu sur Roblox</li></ul>
       </article>
       <article class="plan plan-ultra r" id="ultra">
@@ -994,6 +1023,7 @@
         <p class="prix-sous">Prix prévisionnel · Paiement unique</p>
         <button class="btn-plan attente" disabled>Prochainement</button>
         <p class="note">Le prix et le contenu peuvent évoluer.</p>
+        <div class="niveau" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i></div><p class="mesure"><span><b>34</b>prompts</span><span><b>171</b>pages</span></p>
         <h4>Tout le guide Pro, plus…</h4>
         <ul class="avantages"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>20 prompts avancés, soit 34 au total</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Projet Roblox modifiable</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Map aux 5 zones, prête à installer</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Générateur de pets : une image devient un pet 3D animé</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Générateur de voitures à conduire</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bibliothèque de modèles 3D</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Interfaces supplémentaires</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Guide des outils IA et des skills</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Étude de cas complète</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Optimisation des performances</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Création de miniatures</li></ul>
         <figure class="ultra-map ultra-defile">
@@ -1014,30 +1044,30 @@
 
     <!-- Comparatif des 2 offres -->
     <div class="compare r">
-      <h3>Pro ou Ultra : ce qui change</h3>
+      <h3>Gratuit, Pro ou Ultra : ce qui change</h3>
       <div class="cmp-wrap">
         <table class="cmp">
-          <thead><tr><th scope="col"><span class="vh">Contenu</span></th><th scope="col">Pro<small>8,99 € HT</small></th><th scope="col" class="u">Ultra<small>19,99 € HT · prévu</small></th></tr></thead>
+          <thead><tr><th scope="col"><span class="vh">Contenu</span></th><th scope="col">Gratuit<small>0 €</small></th><th scope="col" class="p">Pro<small>8,99 € HT</small></th><th scope="col" class="u">Ultra<small>19,99 € HT · prévu</small></th></tr></thead>
           <tbody>
-          <tr><th scope="row">Guide illustré de 96 pages</th><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">14 prompts prêts à utiliser</th><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Connexion de Claude à Roblox Studio</th><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Kit d’interfaces à importer</th><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Gestion des tokens et correction des bugs</th><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Publication de ton jeu sur Roblox</th><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Prompts avancés</th><td><span class="non" aria-label="Non inclus">—</span></td><td>20 de plus<small>34 au total</small></td></tr>
-          <tr><th scope="row">Projet Roblox modifiable</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Map aux 5 zones, prête à installer</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Générateur de pets avec une image</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Générateur de voitures</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Bibliothèque de modèles 3D</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Interfaces supplémentaires</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Guide des outils IA et des skills</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Étude de cas complète</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Optimisation des performances</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
-          <tr><th scope="row">Création de miniatures</th><td>Les bases<small>étape 14</small></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Trouver ton idée de jeu</th><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Prompts prêts à utiliser</th><td><b>1</b></td><td><b>14</b></td><td><b>34</b></td></tr>
+          <tr><th scope="row">Guide illustré</th><td><span class="non" aria-label="Non inclus">—</span></td><td><b>96</b> pages</td><td><b>171</b> pages</td></tr>
+          <tr><th scope="row">Connexion de Claude à Roblox Studio</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Kit d’interfaces à importer</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Gestion des tokens et correction des bugs</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Publication de ton jeu sur Roblox</th><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Projet Roblox modifiable</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Map aux 5 zones, prête à installer</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Générateur de pets avec une image</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Générateur de voitures</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Bibliothèque de modèles 3D</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Interfaces supplémentaires</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Guide des outils IA et des skills</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Étude de cas complète</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Optimisation des performances</th><td><span class="non" aria-label="Non inclus">—</span></td><td><span class="non" aria-label="Non inclus">—</span></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+          <tr><th scope="row">Création de miniatures</th><td><span class="non" aria-label="Non inclus">—</span></td><td>Les bases<small>étape 14</small></td><td><svg viewBox="0 0 24 24" aria-label="Inclus"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
           </tbody>
-          <tfoot><tr><th scope="row">Disponibilité</th><td><a class="cmp-btn" href="https://payhip.com/buy?link=Ma054">Obtenir Pro</a></td><td><span class="cmp-att">En préparation</span></td></tr></tfoot>
+          <tfoot><tr><th scope="row">Disponibilité</th><td><a class="cmp-lien" href="https://discord.gg/EQBysVzcJS" target="_blank" rel="noopener">Discord</a></td><td><a class="cmp-btn" href="https://payhip.com/buy?link=Ma054">Obtenir Pro</a></td><td><span class="cmp-att">Bientôt</span></td></tr></tfoot>
         </table>
       </div>
       <p class="note">Le prix et le contenu d’Ultra peuvent encore évoluer.</p>
@@ -1065,7 +1095,7 @@
       <details><summary>Comment corriger une erreur de l'IA&nbsp;?</summary><p>Ça arrive&nbsp;: l'IA peut se tromper. Claude fait le gros du travail, et tu repasses derrière pour les finitions. Le Guide te montre comment corriger, étape par étape.</p></details>
       <details><summary>Quel type de jeu vais-je créer ?</summary><p>Un jeu de collecte : œufs, pets, tycoon. C'est toi qui choisis le thème. Si tu n'as pas d'idée, Claude t'en propose une.</p></details>
       <details><summary>Dans quelle langue sera mon jeu ?</summary><p>En anglais, avec la traduction automatique pour les autres langues.</p></details>
-      <details><summary>Quelle différence entre Pro et Ultra ?</summary><p>Pro te guide de la configuration à la publication de ton jeu. Ultra reprendra tout le guide avec un projet modifiable, une map, des modèles 3D, et des générateurs de pets et de voitures. Seul Pro est en vente aujourd’hui.</p></details>
+      <details><summary>Quelle différence entre Gratuit, Pro et Ultra ?</summary><p>Le gratuit t’aide à trouver ton idée. Pro te guide de la configuration à la publication de ton jeu. Ultra reprendra tout le guide avec un projet modifiable, une map, des modèles 3D, et des générateurs de pets et de voitures. Ultra n’est pas encore en vente.</p></details>
       <details><summary>Est-ce un abonnement ?</summary><p>Tu paies le guide Pro une seule fois et tu conserves le PDF. L’abonnement à Claude est séparé.</p></details>
       <details><summary>Comment je reçois le Guide ?</summary><p>Juste après le paiement, sur Payhip. Tu télécharges le PDF tout de suite.</p></details>
     </div>
