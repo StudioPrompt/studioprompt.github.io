@@ -697,9 +697,13 @@
     .hero .btn { padding: 17px 16px; font-size: .93rem; gap: 8px; }
     .fb-bas { gap: 10px; }
   }
-  /* Décor de saison : 2 endroits seulement (bas du premier écran, juste au-dessus du pied de page) */
+  /* Décor de saison : 2 endroits seulement (posé sur la vidéo du résultat, et juste au-dessus du pied de page) */
   .saison { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; transition: opacity .7s; }
-  .hero .saison { inset: auto 0 0 0; }
+  .perchoir { position: relative; max-width: 1040px; margin: 104px auto 0; }
+  .resultat .perchoir .video { margin-top: 0; }
+  .perchoir .saison { left: 14px; bottom: 100%; z-index: -1; }
+  .perchoir .saison.plage { -webkit-mask: linear-gradient(90deg, transparent, #000 70px calc(100% - 70px), transparent); mask: linear-gradient(90deg, transparent, #000 70px calc(100% - 70px), transparent); }
+  .perchoir .boule { margin-left: 14px; }
   .saison.fond { opacity: 0; }
   .sol-saison > .w { position: relative; z-index: 1; pointer-events: none; }
   .sol-saison > .w * { pointer-events: auto; }
@@ -709,6 +713,11 @@
   .lecteur #saison svg { transition: opacity .3s, transform .6s var(--doux); }
   .lecteur #saison:hover svg { transform: rotate(60deg); }
   .lecteur #saison[aria-pressed="false"] svg { opacity: .4; }
+  /* TEST : à enlever */
+  .test-saisons { position: fixed; right: 18px; top: 68px; z-index: 10; display: none; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(6,38,25,.9); border: 1px solid rgba(200,164,92,.6); }
+  .ouvert .test-saisons { display: flex; }
+  .test-saisons button { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--or-clair); cursor: pointer; }
+  .test-saisons button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
@@ -800,10 +809,12 @@
       <h2>Voilà ce que tu peux<br>créer avec Claude.</h2>
       <p class="intro">Un vrai jeu Roblox, créé avec Claude sans savoir coder. Le guide te donne la méthode, étape par étape, pour viser ce rendu.</p>
     </div>
+    <div class="perchoir">
     <div class="video r" style="--d:.15s">
       <video id="v-res" preload="none" playsinline muted loop></video>
       <button class="lecture" aria-label="Lire la vidéo du résultat avec le son"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
       <span class="etiq">Roblox Studio · avec Claude</span>
+    </div>
     </div>
     <p class="mention r">Images filmées dans Roblox Studio, sur un jeu créé avec Claude. Le rendu final dépend de ton travail.</p>
   </div>
@@ -1849,8 +1860,7 @@ I|36,7,24|0,0,0
     const DATES = { hiver: [1201, 131], printemps: [320, 510], ete: [621, 831], automne: [922, 1115] };
     const auj = new Date(), jour = (auj.getMonth() + 1) * 100 + auj.getDate();
     const choix = new URLSearchParams(location.search).get('saison');
-    const nom = choix || Object.keys(DATES).find(k => { const [a, b] = DATES[k]; return a <= b ? jour >= a && jour <= b : jour >= a || jour <= b; });
-    if (!Object.hasOwn(DATES, nom || '')) return;
+    const duJour = choix || Object.keys(DATES).find(k => { const [a, b] = DATES[k]; return a <= b ? jour >= a && jour <= b : jour >= a || jour <= b; });
     const rnd = (a, b) => a + Math.random() * (b - a), borne = (v, a, b) => Math.max(a, Math.min(b, v)), auHasard = l => l[Math.random() * l.length | 0];
     const disque = (c, x, y, r) => { c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); };
 
@@ -1869,7 +1879,7 @@ I|36,7,24|0,0,0
         const p = Array.from({ length: 6 }, () => rnd(0, 7)), n = Math.ceil(S.W / PAS) + 2, vieux = S.h;
         const vague = (x, k) => .5 + .27 * Math.sin(x / 71 + p[k]) + .15 * Math.sin(x / 31 + p[k + 1]) + .08 * Math.sin(x / 14 + p[k + 2]);
         S.C = grand.matches ? 30 : 22; S.R = grand.matches ? 27 : 21;
-        S.cap = Float32Array.from({ length: n }, (_, i) => S.C * (.4 + .7 * vague(i * PAS, 0)));
+        S.cap = Float32Array.from({ length: n }, (_, i) => S.C * (.4 + .7 * vague(i * PAS, 0)) * (S.video ? borne(Math.min(i * PAS, S.W - i * PAS) / 26, 0, 1) : 1));
         S.vit = Float32Array.from({ length: n }, (_, i) => .25 + 1.5 * vague(i * PAS, 3));
         S.f = new Float32Array(n).fill(1);
         S.h = Float32Array.from({ length: n }, (_, i) => vieux?.[i] ?? S.cap[i] * .45);
@@ -1937,7 +1947,7 @@ I|36,7,24|0,0,0
         if (b.tenu) { const g = b.tenu, ox = b.x; b.x = borne(g.mx + g.dx, 0, S.W); b.y = Math.min(S.H - b.r, g.my + g.dy); b.rot += (b.x - ox) / b.r * .4; if (performance.now() - g.t > 80) { b.vx *= .7; b.vy *= .7; } return; }
         if (b.ignore && Math.hypot(b.x - b.ignore.x, b.y - b.ignore.y) > (b.r + b.ignore.r) * 2.6) b.ignore = null;
         const x0 = b.x; b.x += b.vx * dt;
-        if (b.x < b.r && b.vx < 0 || b.x > S.W - b.r && b.vx > 0) { b.x = borne(b.x, b.r, S.W - b.r); b.vx *= -.4; }
+        if (b.x < b.r && b.vx < 0 || b.x > S.W - b.r && b.vx > 0) { if (S.video && Math.abs(b.vx) > 320) return this.eclater(S, b); b.x = borne(b.x, b.r, S.W - b.r); b.vx *= -.4; }
         if (!b.sur.length) b.rot += (b.x - x0) / b.r;
         if (b.sol) {
           b.vx *= Math.exp(-1.5 * dt); if (Math.abs(b.vx) < 4) b.vx = 0;
@@ -2060,7 +2070,7 @@ I|36,7,24|0,0,0
 
     // ===== ÉTÉ : la plage au coucher du soleil. Garde le ballon en l'air ! =====
     const ete = {
-      debut(S) { S.b = { x: S.W * (S.nuit ? .56 : .6), y: S.H - 38, r: grand.matches ? 21 : 18, vx: 0, vy: 0, a: 0, n: 0, rep: 0 }; S.sable ??= Array.from({ length: 90 }, () => [Math.random(), rnd(3, 15), Math.random() < .5]); S.oiseaux ??= [0, .06, .1].map((d, i) => ({ x: .15 + d, y: 34 + i * 9 })); S.rec ??= 0; },
+      debut(S) { S.b = { x: S.W * (S.nuit ? .56 : .6), y: S.H - 38, r: grand.matches ? 21 : 18, vx: 0, vy: 0, a: 0, n: 0, rep: 0 }; S.sable ??= Array.from({ length: 90 }, () => [Math.random(), rnd(3, 15), Math.random() < .5]); S.oiseaux ??= [0, .06, .1].map((d, i) => ({ x: .4 + d, y: 34 + i * 9 })); S.rec ??= 0; },
       taper(S, x, y) {
         const b = S.b; if (b.rep > 0 || Math.hypot(x - b.x, y - b.y) > b.r + 9) return;
         b.rep = .22; b.vy = -rnd(440, 520); b.vx = borne(b.vx * .3 + (b.x - x) * 9, -260, 260); b.n++; b.joue = true;
@@ -2068,7 +2078,7 @@ I|36,7,24|0,0,0
       glisse(S, m) { this.taper(S, m.x, m.y); },
       clic(S, m) { this.taper(S, m.x, m.y); },
       image(S, dt, t) {
-        const c = S.cx, { W, H, b } = S, mer = H - 52, sx = W * (S.nuit ? .5 : .82), sr = grand.matches ? 40 : 30;
+        const c = S.cx, { W, H, b } = S, mer = H - 52, sx = W * (S.nuit ? .24 : .82), sr = grand.matches ? 40 : 30;
         // Soleil et sa lueur
         const g = c.createRadialGradient(sx, mer, sr * .6, sx, mer, sr * 5); g.addColorStop(0, S.nuit ? 'rgba(255,205,120,.5)' : 'rgba(255,190,90,.38)'); g.addColorStop(1, 'rgba(255,205,120,0)');
         c.fillStyle = g; c.fillRect(sx - sr * 5, mer - sr * 5, sr * 10, sr * 5);
@@ -2161,39 +2171,39 @@ I|36,7,24|0,0,0
     };
 
     // ----- Les 2 endroits, la boucle, la souris et le doigt -----
-    const jeu = { hiver, printemps, ete, automne }[nom], pied = $('footer').previousElementSibling, btn = $('#saison');
+    const JEUX = { hiver, printemps, ete, automne }, pied = $('footer').previousElementSibling, btn = $('#saison'), perchoir = $('.perchoir');
+    let jeu = null;
     const ICONES = { hiver: ['la neige', '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.2 10.4l3.6-.9-.9-3.6M20.8 13.6l-3.6.9.9 3.6M18.1 5.9l-.9 3.6 3.6.9M5.9 18.1l.9-3.6-3.6-.9"/>'],
       printemps: ['les fleurs', '<circle cx="12" cy="12" r="2.6"/><path d="M12 9.4c-3-2.6-2.400-6.400 0-6.400s3 3.800 0 6.400M14.500 11.200c1.500-3.700 5.300-4.300 6-2s-2.700 4.100-6 2M13.500 14.100c4 .3 5.700 3.700 3.800 5.100s-5-.8-3.800-5.100M10.500 14.100c1.200 4.300-1.900 6.500-3.800 5.100s-.2-4.800 3.800-5.100M9.500 11.200c-3.300 2.100-6.700.3-6-2s4.500-1.700 6 2"/>'],
       ete: ['la plage', '<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M18.700 5.300l-1.600 1.600M6.900 17.100l-1.600 1.600"/>'],
-      automne: ['les feuilles', '<path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM4 20.500C7 16 10 12.500 14.500 9.500"/>'] }[nom];
-    btn.querySelector('svg').innerHTML = ICONES[1]; btn.setAttribute('aria-label', 'Décor de saison : ' + ICONES[0]); btn.hidden = false;
-    let on = !calme, tourne = false, avant = 0, finFondu = 0;
+      automne: ['les feuilles', '<path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM4 20.500C7 16 10 12.500 14.500 9.500"/>'] };
+    let on = false, nom = '', tourne = false, avant = 0, finFondu = 0;
     pied.classList.add('sol-saison');
-    const lieux = [[hero, true, $('.heros')], [pied, false, pied.firstElementChild]].map(([hote, nuit, devant]) => {
-      const cv = document.createElement('canvas'); cv.className = 'saison fond'; cv.setAttribute('aria-hidden', 'true'); hote.insertBefore(cv, devant);
-      const S = { hote, nuit, cv, cx: cv.getContext('2d'), grains: [], vu: false, m: null };
+    const lieux = [[perchoir, true], [pied, false]].map(([hote, video]) => {
+      const cv = document.createElement('canvas'); cv.className = 'saison fond'; cv.setAttribute('aria-hidden', 'true'); hote.prepend(cv);
+      const S = { hote, video, nuit: video, cv, cx: cv.getContext('2d'), grains: [], vu: false, m: null };
       new IntersectionObserver(([e]) => S.vu = e.isIntersecting).observe(cv);
       new ResizeObserver(() => taille(S)).observe(hote);
       return S;
     });
     function taille(S) {
-      const W = S.hote.clientWidth, H = S.nuit ? S.hote.clientHeight : Math.min(300, S.hote.clientHeight), d = Math.min(devicePixelRatio || 1, 2);
-      S.haut = S.hote.clientHeight - H; if (W === S.W && H === S.H) return;
+      if (!jeu || !S.hote.clientWidth) return;   // rien à cette saison, ou vidéo pas en ligne
+      const W = S.hote.clientWidth - (S.video ? 28 : 0), H = S.video ? 280 : Math.min(300, S.hote.clientHeight), d = Math.min(devicePixelRatio || 1, 2);
+      S.haut = S.video ? -H : S.hote.clientHeight - H; if (W === S.W && H === S.H) return;
       const neuf = W !== S.W || !S.pret; S.W = W; S.H = H; S.pret = true;
-      S.cv.width = W * d; S.cv.height = H * d; S.cv.style.height = H + 'px'; S.cx.setTransform(d, 0, 0, d, 0, 0);
+      S.cv.width = W * d; S.cv.height = H * d; S.cv.style.height = H + 'px'; S.cv.style.width = W + 'px'; S.cx.setTransform(d, 0, 0, d, 0, 0);
       if (neuf || jeu !== hiver) jeu.debut(S);
     }
-    lieux.forEach(taille);
     function image(t) {
-      if (!on && t > finFondu) { tourne = false; lieux.forEach(S => { S.cx.clearRect(0, 0, S.W, S.H); S.grains = []; jeu.fin?.(S); }); return; }
+      if (!on && t > finFondu) { tourne = false; lieux.forEach(S => { S.cx.clearRect(0, 0, S.W, S.H); S.grains = []; jeu?.fin?.(S); }); return; }
       requestAnimationFrame(image);
       const dt = Math.min(.04, (t - avant) / 1000); avant = t;
       if (document.hidden || !document.body.classList.contains('ouvert') || !fb.hidden) return;
-      for (const S of lieux) if (S.vu) { S.cx.clearRect(0, 0, S.W, S.H); jeu.image(S, dt, t / 1000); dessGrains(S, dt); }
+      for (const S of lieux) if (S.vu && S.pret) { S.cx.clearRect(0, 0, S.W, S.H); jeu.image(S, dt, t / 1000); dessGrains(S, dt); }
     }
     function bouge(x, y, t, doigt) {
       if (!on) return;
-      for (const S of lieux) if (S.vu) {
+      for (const S of lieux) if (S.vu && S.pret) {
         const o = S.cv.getBoundingClientRect(), p = S.m, m = S.m = { x: x - o.left, y: y - o.top, t, A: p?.A || 0, f: p?.f ?? rnd(.2, .75) };
         S.mx = m.x; if (!p || t - p.t > 250) { m.A = 0; m.f = rnd(.2, .75); if (!doigt) continue; }
         const dx = p && t - p.t <= 250 ? m.x - p.x : 0, dy = p && t - p.t <= 250 ? m.y - p.y : 0;
@@ -2204,16 +2214,33 @@ I|36,7,24|0,0,0
     addEventListener('touchstart', () => lieux.forEach(S => S.m = null), { passive: true });
     addEventListener('touchmove', e => bouge(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, true), { passive: true });
     addEventListener('click', e => {   // un vrai clic (pas un défilement), et jamais sur un bouton du site
-      if (!on || !jeu.clic && !jeu.glisse || e.target.closest('a, button, summary, input, .art, .boule')) return;
+      if (!on || e.target.closest('a, button, summary, input, .art, .boule')) return;
       for (const S of lieux) if (S.vu) { const o = S.cv.getBoundingClientRect(), m = { x: e.clientX - o.left, y: e.clientY - o.top }; if (m.y > 0 && m.y < S.H + 10) jeu.clic ? jeu.clic(S, m) : jeu === printemps && jeu.glisse(S, m); }
     });
     function regler() {
-      btn.setAttribute('aria-pressed', on); btn.title = (on ? 'Cacher ' : 'Afficher ') + ICONES[0];
+      btn.setAttribute('aria-pressed', on); btn.title = (on ? 'Cacher ' : 'Afficher ') + ICONES[nom][0];
       lieux.forEach(S => S.cv.classList.toggle('fond', !on));
       if (!on) finFondu = performance.now() + 700; else if (!tourne) { tourne = true; avant = performance.now(); requestAnimationFrame(image); }
     }
     btn.onclick = () => { on = !on; regler(); };
-    regler();
+    function changer(k, actif) {
+      lieux.forEach(S => { jeu?.fin?.(S); S.grains = []; S.pret = false; S.W = 0; S.h = S.b = null; S.cv.classList.toggle('plage', k === 'ete'); });
+      nom = k; jeu = JEUX[k]; on = actif; lieux.forEach(taille);
+      btn.querySelector('svg').innerHTML = ICONES[k][1]; btn.setAttribute('aria-label', 'Décor de saison : ' + ICONES[k][0]); btn.hidden = false;
+      regler();
+    }
+    if (JEUX[duJour]) changer(duJour, !calme);
+
+    // >>> TEST : 4 boutons pour essayer les saisons. À ENLEVER avec le CSS « .test-saisons » quand tout est validé.
+    const test = document.createElement('div'); test.className = 'test-saisons';
+    for (const k in JEUX) {
+      const b = document.createElement('button'); b.type = 'button'; b.title = b.ariaLabel = 'Tester : ' + k; b.setAttribute('aria-pressed', k === nom);
+      b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[k][1]}</svg>`;
+      b.onclick = () => { changer(k, true); [...test.children].forEach(o => o.setAttribute('aria-pressed', o === b)); };
+      test.append(b);
+    }
+    document.body.append(test);
+    // <<< FIN TEST
   })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "029d34a4198b48168a6ad1ba0ef8e61b"}'></script><!-- End Cloudflare Web Analytics -->
